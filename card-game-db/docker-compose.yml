@@ -1,0 +1,47 @@
+# ============================================================================
+# Только база данных (PostgreSQL 16) по ER-схеме — без сервера и игровой логики.
+#
+#   Запуск:   docker compose up -d
+#   Стоп:     docker compose down          (данные сохраняются в томе)
+#   Сброс:    docker compose down -v       (удалить том вместе с данными)
+#
+#   Подключение:  localhost:5432  пользователь/пароль/база: cardgame
+#   psql:         docker compose exec db psql -U cardgame -d cardgame
+# ============================================================================
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cardgame-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cardgame
+      POSTGRES_USER: cardgame
+      POSTGRES_PASSWORD: cardgame      # для локальной разработки; поменяйте для продакшена
+    ports:
+      - "5432:5432"                    # доступ с хоста (psql/DBeaver). В проде удалите эту строку
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # SQL-скрипты выполняются автоматически ТОЛЬКО при первой инициализации тома:
+      #   01_extensions.sql  → pgcrypto + citext
+      #   02_schema.sql      → 8 таблиц по ER-диаграмме + индексы + триггеры state_version
+      #   03_seed.sql        → 15 демо-карт (content_version = 1); можно удалить, если не нужен
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cardgame -d cardgame"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # Веб-мордочка для просмотра БД (опционально): http://localhost:8081
+  # Система: PostgreSQL · Сервер: db · Логин/пароль: cardgame
+  adminer:
+    image: adminer:5
+    container_name: cardgame-adminer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
