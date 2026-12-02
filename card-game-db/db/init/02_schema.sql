@@ -33,6 +33,7 @@ CREATE TABLE card_definitions (
     id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     content_version integer      NOT NULL,             -- версия каталога (снапшот правил)
     alias           text         NOT NULL,             -- код карты, напр. 'philosopher'
+    title           text         NOT NULL,             -- отображаемое название, напр. 'Философ'
     card_type       text         NOT NULL CHECK (card_type IN ('player','trainer','buff','debuff')),
     element         text         NULL  CHECK (element IN ('morality','erudition','luck')),
     base_strength   integer      NULL  CHECK (base_strength BETWEEN 1 AND 20),          -- для player
@@ -78,6 +79,7 @@ CREATE INDEX matches_state_idx        ON matches (state) WHERE state <> 'FINISHE
 -- Экземпляры карт внутри конкретного матча (колода/рука/стол/отбой).
 CREATE TABLE match_cards (
     id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    slot             bigint GENERATED ALWAYS AS IDENTITY NOT NULL,  -- стабильный числовой id карты в API и ходах
     match_id         uuid    NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
     definition_id    uuid    NOT NULL REFERENCES card_definitions(id),
     card_instance_id uuid,   -- [N2H] связь с коллекцией игрока; в MVP всегда NULL
@@ -88,6 +90,7 @@ CREATE TABLE match_cards (
 );
 CREATE INDEX match_cards_lookup_idx     ON match_cards (match_id, owner_seat, zone, zone_order);
 CREATE INDEX match_cards_definition_idx ON match_cards (definition_id);
+CREATE INDEX match_cards_slot_idx       ON match_cards (match_id, slot);
 
 -- --------------------------------------------------- MATCH_PARTICIPANTS -----
 -- Ровно два участника (seat 0/1; максимум 2 обеспечивают CHECK seat + PK).

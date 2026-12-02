@@ -1,0 +1,87 @@
+# ============================================================================
+# Полный стек «Поликарты»: база данных + API-сервис + веб-клиент.
+#
+#   Запуск:   docker compose up -d          (образы api/web пересобираются сами —
+#                                             pull_policy: build; флаг --build тоже работает)
+#   Игра:     http://localhost:8080
+#   psql:     docker compose exec db psql -U cardgame -d cardgame
+#   Стоп:     docker compose down          (данные остаются в томе)
+#   Сброс:    docker compose down -v       (удалить том вместе с данными)
+#
+# Порты можно переопределить переменными окружения (если 8080/5432/8081 заняты
+# другим приложением), например:
+#   WEB_PORT=8090 DB_PORT=5434 docker compose up -d --build   → игра на :8090
+# Если 8080 занят старым запуском этого же стека — сначала `docker compose down`.
+#
+# Веб-клиент собирается из соседнего клона UITP-front: репозитории должны
+# лежать рядом (UITP-back/ и UITP-front/ в одной папке).
+# Схема и сид применяются автоматически при первом старте пустого тома
+# (card-game-db/db/init/*.sql).
+# ============================================================================
+name: uitp
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cardgame-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cardgame
+      POSTGRES_USER: cardgame
+      POSTGRES_PASSWORD: cardgame      # для локальной разработки; поменяйте для продакшена
+    ports:
+      - "${DB_PORT:-5432}:5432"        # доступ с хоста (psql/DBeaver). В проде удалите
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # SQL-скрипты выполняются автоматически ТОЛЬКО при первой инициализации тома
+      - ./card-game-db/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cardgame -d cardgame"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build: ./server
+    image: uitp-api:latest
+    pull_policy: build               # пересобирать образ при каждом up — без этого
+    container_name: cardgame-api     # можно случайно запустить устаревший образ
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: cardgame
+      PGPASSWORD: cardgame
+      PGDATABASE: cardgame
+      PHASE_DEADLINE_SECONDS: "60"     # окно на ход/переподключение соперника
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ${UITP_FRONT_DIR:-../UITP-front}
+    image: uitp-web:latest
+    pull_policy: build               # как у api: пересборка при каждом up
+    container_name: cardgame-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"         # игра: http://localhost:8080 (см. WEB_PORT)
+
+  # Веб-мордочка для просмотра БД (опционально): http://localhost:8081
+  # Система: PostgreSQL · Сервер: db · Логин/пароль: cardgame
+  adminer:
+    image: adminer:5
+    container_name: cardgame-adminer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8081}:8080"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

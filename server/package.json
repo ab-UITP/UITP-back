@@ -1,0 +1,18 @@
+{
+  "name": "uitp-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "API-сервис «Поликарты»: аккаунты, каталог карт из PostgreSQL и матчи",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "smoke": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.7.1",
+    "pg": "^8.13.1"
+  }
+}

@@ -1,6 +1,6 @@
 # Card Game DB — только PostgreSQL в Docker
 
-Минимальный вариант: **только база данных** по ER-схеме, без сервера и игровой логики.
+Минимальный вариант: **только база данных** по ER-схеме, без сервера и игровой логики. Полный стек (БД + API-сервис + клиент) поднимается из корневого `docker-compose.yml` этого репозитория.
 
 ## Запуск
 
@@ -22,8 +22,8 @@ docker compose up -d
 | Файл | Что делает |
 |---|---|
 | `db/init/01_extensions.sql` | расширения `pgcrypto` (uuid) и `citext` (регистронезависимые логины) |
-| `db/init/02_schema.sql` | 8 таблиц по ER-диаграмме: users, sessions, card_definitions, matches, match_participants, match_cards, match_moves, match_events + индексы, CHECK-инварианты, триггеры `state_version` |
-| `db/init/03_seed.sql` | 15 демо-карт (content_version = 1) — можно удалить файл, если не нужен |
+| `db/init/02_schema.sql` | 8 таблиц по ER-диаграмме: users, sessions, card_definitions, matches, match_participants, match_cards, match_moves, match_events + индексы, CHECK-инварианты, триггеры `state_version`; дополнительно `card_definitions.title` (название карты для клиента) и `match_cards.slot` (стабильный id карты в API) |
+| `db/init/03_seed.sql` | 15 демо-карт с названиями (content_version = 1) — можно удалить файл, если не нужен |
 
 ⚠️ Скрипты выполняются **только при первом создании тома**. Повторно применить схему к существующей БД можно так:
 
