@@ -10,7 +10,7 @@ export async function latestContentVersion() {
 /** Все карты версии. element/effect/image_path могут быть NULL по схеме. */
 export async function cardsByVersion(version) {
   const { rows } = await query(
-    `SELECT id, alias, title, card_type, element, base_strength, trainer_coeff, rarity, effect, image_path
+    `SELECT id, alias, title, card_type, element, base_strength, trainer_coeff, rarity, effect, perk, image_path
        FROM card_definitions
       WHERE content_version = $1
       ORDER BY alias`,

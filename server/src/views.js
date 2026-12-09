@@ -89,7 +89,7 @@ export async function matchState(user, matchId, code, origin) {
 
     const { rows: cardRows } = await client.query(
       `SELECT mc.id, mc.slot, mc.owner_seat, mc.zone, mc.zone_order,
-              cd.alias, cd.title, cd.card_type, cd.element, cd.base_strength, cd.trainer_coeff, cd.rarity, cd.effect
+              cd.alias, cd.title, cd.card_type, cd.element, cd.base_strength, cd.trainer_coeff, cd.rarity, cd.effect, cd.perk, cd.image_path
          FROM match_cards mc JOIN card_definitions cd ON cd.id = mc.definition_id
         WHERE mc.match_id = $1
         ORDER BY mc.slot`,
@@ -205,6 +205,7 @@ export function catalogView(cardsByVersion, contentVersion) {
       trainerCoeff: card.trainer_coeff === null ? null : Number(card.trainer_coeff),
       rarity: card.rarity,
       effect: card.effect,
+      perk: card.perk,
       imagePath: card.image_path,
     })),
   }

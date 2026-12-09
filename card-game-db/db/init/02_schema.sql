@@ -36,17 +36,20 @@ CREATE TABLE card_definitions (
     title           text         NOT NULL,             -- отображаемое название, напр. 'Философ'
     card_type       text         NOT NULL CHECK (card_type IN ('player','trainer','buff','debuff')),
     element         text         NULL  CHECK (element IN ('morality','erudition','luck')),
-    base_strength   integer      NULL  CHECK (base_strength BETWEEN 1 AND 20),          -- для player
+    base_strength   integer      NULL  CHECK (base_strength BETWEEN 1 AND 10000),       -- для player (макеты Полифеста: 550..2000)
     trainer_coeff   numeric(3,2) NULL  CHECK (trainer_coeff BETWEEN 1.25 AND 1.50),     -- для trainer
     rarity          text         NOT NULL CHECK (rarity IN ('R','SR','SSR')),
     effect          jsonb        NULL,                 -- декларативный перк (для 'core')
+    perk            text         NULL,                 -- текст способности с макета карты
     image_path      text,
     CONSTRAINT card_definitions_version_alias_uq UNIQUE (content_version, alias),
-    -- Какую карту к какому типу какие поля заполняют:
+    -- Какую карту к какому типу какие поля заполняют. У тренера и эффекта стихия
+    -- допустима (у макетов Полифеста она есть): тренер усиливает игроков своей
+    -- стихии, баф/дебафф получает стихийный бонус движка.
     CONSTRAINT card_type_shape_ck CHECK (
         (card_type = 'player'  AND element IS NOT NULL AND base_strength IS NOT NULL AND trainer_coeff IS NULL)
-     OR (card_type = 'trainer' AND element IS NULL     AND base_strength IS NULL     AND trainer_coeff IS NOT NULL)
-     OR (card_type IN ('buff','debuff') AND element IS NULL AND base_strength IS NULL AND trainer_coeff IS NULL)
+     OR (card_type = 'trainer' AND base_strength IS NULL AND trainer_coeff IS NOT NULL)
+     OR (card_type IN ('buff','debuff') AND base_strength IS NULL AND trainer_coeff IS NULL)
     )
 );
 CREATE INDEX card_definitions_content_version_idx ON card_definitions (content_version);

@@ -561,7 +561,7 @@ const withNumericSlot = (row) => ({ ...row, slot: Number(row.slot) })
 async function cardBySlot(client, matchId, slot) {
   const { rows } = await client.query(
     `SELECT mc.id, mc.slot, mc.owner_seat, mc.zone, mc.zone_order,
-            cd.alias, cd.title, cd.card_type, cd.element, cd.base_strength, cd.trainer_coeff, cd.rarity, cd.effect
+            cd.alias, cd.title, cd.card_type, cd.element, cd.base_strength, cd.trainer_coeff, cd.rarity, cd.effect, cd.perk, cd.image_path
        FROM match_cards mc JOIN card_definitions cd ON cd.id = mc.definition_id
       WHERE mc.match_id = $1 AND mc.slot = $2`,
     [matchId, slot],
@@ -572,7 +572,7 @@ async function cardBySlot(client, matchId, slot) {
 async function zoneCards(client, matchId, seat, zone) {
   const { rows } = await client.query(
     `SELECT mc.id, mc.slot, mc.owner_seat, mc.zone, mc.zone_order,
-            cd.alias, cd.title, cd.card_type, cd.element, cd.base_strength, cd.trainer_coeff, cd.rarity, cd.effect
+            cd.alias, cd.title, cd.card_type, cd.element, cd.base_strength, cd.trainer_coeff, cd.rarity, cd.effect, cd.perk, cd.image_path
        FROM match_cards mc JOIN card_definitions cd ON cd.id = mc.definition_id
       WHERE mc.match_id = $1 AND mc.owner_seat = $2 AND mc.zone = $3
       ORDER BY mc.zone_order, mc.slot`,
@@ -606,7 +606,7 @@ async function moveEffectsToDiscard(client, matchId, seat, slots) {
 
 async function trainerOf(client, matchId, seat) {
   const { rows } = await client.query(
-    `SELECT mc.id, mc.slot, cd.alias, cd.title, cd.card_type, cd.element, cd.trainer_coeff
+    `SELECT mc.id, mc.slot, cd.alias, cd.title, cd.card_type, cd.element, cd.trainer_coeff, cd.perk, cd.image_path
        FROM match_participants mp
        JOIN match_cards mc ON mc.id = mp.trainer_card_id
        JOIN card_definitions cd ON cd.id = mc.definition_id
@@ -652,6 +652,8 @@ export function cardView(card) {
     kind: card.card_type,
     el: card.element,
     rar: card.rarity,
+    perk: card.perk, // текст способности с макета
+    art: card.image_path, // путь к изображению карты (относительный от корня сайта)
   }
   if (card.card_type === 'player') view.str = card.base_strength
   if (card.card_type === 'trainer') view.coef = Number(card.trainer_coeff)

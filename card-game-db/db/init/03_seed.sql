@@ -1,27 +1,64 @@
 -- ============================================================================
---  Стартовый каталог карт (content_version = 1)
+--  Стартовый каталог карт (content_version = 1): контент «Полифест 2026»,
+--  синхронизирован с каталогом UITP-front PR #2 (src/modules/Game/rules/catalog.ts).
+--  Изображения лежат во фронте public/cards/... — пути относительные от корня сайта.
 --  ON CONFLICT DO NOTHING — скрипт можно запускать повторно.
 -- ============================================================================
 
 INSERT INTO card_definitions
-    (content_version, alias, title, card_type, element, base_strength, trainer_coeff, rarity, effect, image_path)
+    (content_version, alias, title, card_type, element, base_strength, trainer_coeff, rarity, effect, perk, image_path)
 VALUES
-    -- player: мораль > эрудиция > удача > мораль
-    (1,'honest_friend',   'Честный друг',     'player','morality',  4, NULL,'R',  NULL, '/img/cards/honest_friend.png'),
-    (1,'keeper_of_word',  'Хранитель слова',  'player','morality',  6, NULL,'SR', NULL, '/img/cards/keeper_of_word.png'),
-    (1,'conscience',      'Совесть',          'player','morality',  9, NULL,'SSR',NULL, '/img/cards/conscience.png'),
-    (1,'honor_student',   'Отличник',         'player','erudition', 4, NULL,'R',  NULL, '/img/cards/honor_student.png'),
-    (1,'philosopher',     'Философ',          'player','erudition', 6, NULL,'SR', NULL, '/img/cards/philosopher.png'),
-    (1,'prodigy',         'Вундеркинд',       'player','erudition', 9, NULL,'SSR',NULL, '/img/cards/prodigy.png'),
-    (1,'gambler',         'Игрок',            'player','luck',      4, NULL,'R',  NULL, '/img/cards/gambler.png'),
-    (1,'dice_master',     'Мастер кубика',    'player','luck',      6, NULL,'SR', NULL, '/img/cards/dice_master.png'),
-    (1,'fortune_favorite','Любимец фортуны',  'player','luck',      9, NULL,'SSR',NULL, '/img/cards/fortune_favorite.png'),
-    -- trainer: множитель силы 1.25..1.50 (без стихии — усиливает всех игроков стороны)
-    (1,'school_coach',      'Школьный тренер','trainer', NULL, NULL, 1.25,'R',  NULL, '/img/cards/school_coach.png'),
-    (1,'grand_strategist',  'Великий стратег','trainer', NULL, NULL, 1.40,'SR', NULL, '/img/cards/grand_strategist.png'),
-    -- buff / debuff: декларативные эффекты для движка 'core'
-    (1,'pep_talk',    'Подбадривание','buff',   NULL, NULL, NULL,'R',  '{"deltaStrength": 2}',           '/img/cards/pep_talk.png'),
-    (1,'inspiration', 'Вдохновение',  'buff',   NULL, NULL, NULL,'SR', '{"deltaStrength": 3}',           '/img/cards/inspiration.png'),
-    (1,'doubt',       'Сомнение',     'debuff', NULL, NULL, NULL,'R',  '{"deltaOpponentStrength": -2}',  '/img/cards/doubt.png'),
-    (1,'sabotage',    'Саботаж',      'debuff', NULL, NULL, NULL,'SR', '{"deltaOpponentStrength": -3}',  '/img/cards/sabotage.png')
-ON CONFLICT (content_version, alias) DO NOTHING;
+(1,'maksim_lavrentiev','Максим Лаврентьев','player','morality',600,NULL,'R',NULL,'Дедовщина: +100 за каждого студента в команде противника','/cards/player/r/01.webp'),
+(1,'dasha_zhukova','Даша Жукова','player','morality',650,NULL,'R',NULL,'Обнимашки: +50 каждому тиммейту','/cards/player/r/02.webp'),
+(1,'nikolay_zotov','Николай Зотов','player','morality',700,NULL,'R',NULL,'Заебись, прогрев: Защита команды от дебаффов на мораль','/cards/player/r/03.webp'),
+(1,'nastya_kaganovich','Настя Каганович','player','morality',750,NULL,'R',NULL,'ЛВП: Ловко возьми поликарту из руки соперника и положи в сброс','/cards/player/r/04.webp'),
+(1,'misha_akulov','Миша Акулов','player','morality',800,NULL,'R',NULL,'Правка в регламенте: 1 раз за игру разыграйте дебафф как бафф или наоборот','/cards/player/r/05.webp'),
+(1,'danya_chechenin','Даня Чеченин','player','morality',1300,NULL,'SR',NULL,'Трансферные слухи: соперник показывает карты в руке','/cards/player/sr/06.webp'),
+(1,'grisha_kostryukov','Гриша Кострюков','player','morality',1400,NULL,'SR',NULL,'Лучше поездом: +100, если приехали на поезде','/cards/player/sr/07.webp'),
+(1,'ilya_orlov','Илья Орлов','player','morality',1500,NULL,'SR',NULL,'Лови рояль: +1 за каждую букву в словосочетании "Илья Орлов" на столе','/cards/player/sr/08.webp'),
+(1,'ruslan_aliev','Руслан Алиев','player','morality',1900,NULL,'SSR',NULL,'Библейский свояк: +200 от высших сил один раз за игру','/cards/player/ssr/09.webp'),
+(1,'dina_koshmukhambetova','Дина Кошмухамбетова','player','morality',1100,NULL,'SSR',NULL,'Тёщин язык: +700 за полностью женскую команду','/cards/player/ssr/10.webp'),
+(1,'stas_khamidulin','Стас Хамидулин','player','luck',800,NULL,'R',NULL,'Жажда: +200 за использование баффа "Халявный энергетик"','/cards/player/r/11.webp'),
+(1,'letta_vishnyakova','Летта Вишнякова','player','luck',550,NULL,'R',NULL,'На опыте: +100 за каждого игрока в молодежном зачете','/cards/player/r/12.webp'),
+(1,'fedor_ososov','Федор Ососов','player','luck',600,NULL,'R',NULL,'На крыльях свэга: Защита команды от дебаффов на удачу','/cards/player/r/13.webp'),
+(1,'danya_gavrilov','Даня Гаврилов','player','luck',650,NULL,'R',NULL,'Дракоша: +100 за каждого студента в команде','/cards/player/r/14.webp'),
+(1,'varya_kapitulskaya','Варя Капитульская','player','luck',700,NULL,'R',NULL,'Школьные друзья: +150 в команде с Тимуром Трубачевым','/cards/player/r/15.webp'),
+(1,'arseny_praskovyin','Арсений Прасковьин','player','luck',1150,NULL,'SR',NULL,'Жмём от груди: +150, если уже получал +150 в этом раунде','/cards/player/sr/16.webp'),
+(1,'semen_popov','Семен Попов','player','luck',1300,NULL,'SR',NULL,'Я Семён Попов: +2000, если вы Семен Попов (реально)','/cards/player/sr/17.webp'),
+(1,'artur_bostonbaev','Артур Бостонбаев','player','luck',1400,NULL,'SR',NULL,'БОБС Community: +200, если тренер — Сергей Шеремет','/cards/player/sr/18.webp'),
+(1,'danya_boinchanu','Даня Боинчану','player','luck',1900,NULL,'SSR',NULL,'Разрушитель МПИ: Дебафф "Перепутали МПИ" превращается в бафф','/cards/player/ssr/19.webp'),
+(1,'igor_lomovatsky','Игорь Ломовацкий','player','luck',2000,NULL,'SSR',NULL,'Череп кабана: +200 за использование баффа "Командная кричалка"','/cards/player/ssr/20.webp'),
+(1,'vitya_vega','Витя Вега','player','erudition',550,NULL,'R',NULL,'Передаем привет: +100 одному из тиммейтов до конца игры','/cards/player/r/21.webp'),
+(1,'yulia_lapshina','Юлия Лапшина','player','erudition',600,NULL,'R',NULL,'Вшэстером: +100 в раунде с 6 игроками','/cards/player/r/22.webp'),
+(1,'dmitry_khmyrov','Дмитрий Хмыров','player','erudition',650,NULL,'R',NULL,'Rap God: +100, если напоёшь любой трек Dimasso Records','/cards/player/r/23.webp'),
+(1,'alena_sveparskaya','Алёна Свепарская','player','erudition',700,NULL,'R',NULL,'Гёрл-босс: Защита команды от дебаффов на эрудицию','/cards/player/r/24.webp'),
+(1,'artem_trubnikov','Артём Трубников','player','erudition',750,NULL,'R',NULL,'Писят два: +52 за каждого тиммейта нижегородца','/cards/player/r/25.webp'),
+(1,'yaroslav_kudymov','Ярослав Кудымов','player','erudition',1200,NULL,'SR',NULL,'Отписки: +200, если ведете тг-канал','/cards/player/sr/26.webp'),
+(1,'timur_trubachev','Тимур Трубачёв','player','erudition',1300,NULL,'SR',NULL,'Школьные друзья: +150 в команде с Варей Капитульской','/cards/player/sr/27.webp'),
+(1,'petr_fedosov','Петр Федосов','player','erudition',1400,NULL,'SR',NULL,'Босой Самсон: -200, если играющий не снял обувь','/cards/player/sr/28.webp'),
+(1,'andrey_shinkarenko','Андрей Шинкаренко','player','erudition',1900,NULL,'SSR',NULL,'Последний Шанс: +150, если проигрываешь по раундам','/cards/player/ssr/29.webp'),
+(1,'alexey_pogorelov','Алексей Погорелов','player','erudition',2000,NULL,'SSR',NULL,'Дизбанд на пике: +100, если уходит из команды после этого раунда','/cards/player/ssr/30.webp'),
+(1,'mikhail_savchenkov','Михаил Савченков','trainer','morality',NULL,1.50,'R',NULL,'x1.5 игрокам со стихии Мораль','/cards/trainer/01.webp'),
+(1,'masha_aristova','Маша Аристова','trainer','morality',NULL,1.50,'R',NULL,'x1.5 игрокам со стихии Мораль','/cards/trainer/02.webp'),
+(1,'sergey_terentev','Сергей Терентьев','trainer','luck',NULL,1.50,'R',NULL,'x1.5 игрокам со стихии Удача','/cards/trainer/03.webp'),
+(1,'sergey_sheremet','Сергей Шеремет','trainer','luck',NULL,1.50,'R',NULL,'x1.5 игрокам со стихии Удача','/cards/trainer/04.webp'),
+(1,'alexandra_grushina','Александра Грушина','trainer','erudition',NULL,1.50,'R',NULL,'x1.5 игрокам со стихии Эрудиция','/cards/trainer/05.webp'),
+(1,'asya_samoylova','Ася Самойлова','trainer','erudition',NULL,1.50,'R',NULL,'x1.5 игрокам со стихии Эрудиция','/cards/trainer/06.webp'),
+(1,'team_chant','Командная кричалка','buff','morality',NULL,NULL,'R','{"deltaStrength": 100}','+100 (+200 если профиль команды — Мораль)','/cards/effect/01.webp'),
+(1,'friday_quiz_win','Победа в загадочной пятнице','buff','morality',NULL,NULL,'R','{"deltaStrength": 150}','+150 (+300 если профиль команды — Мораль)','/cards/effect/02.webp'),
+(1,'petted_shmel','Погладили Шмеля','buff','morality',NULL,NULL,'R','{"deltaStrength": 200}','+200 (+400 если профиль команды Мораль). x2, если в команде Семен Попов','/cards/effect/03.webp'),
+(1,'forgot_form','Забыли сдать бланк','debuff','morality',NULL,NULL,'R','{"deltaOpponentStrength": -100}','-100 (-200 если профиль соперника — Эрудиция)','/cards/effect/04.webp'),
+(1,'captain_pick_fail','Капитанский неотбор','debuff','morality',NULL,NULL,'R','{"deltaOpponentStrength": -150}','-150 (-300 если профиль соперника — Эрудиция)','/cards/effect/05.webp'),
+(1,'late_first_round','Опоздание на первый тур','debuff','morality',NULL,NULL,'R','{"deltaOpponentStrength": -200}','-200 (-400 если профиль соперника — Эрудиция)','/cards/effect/06.webp'),
+(1,'free_energy_drink','Халявный энергетик','buff','luck',NULL,NULL,'R','{"deltaStrength": 100}','+100 (+200 если профиль команды — Удача)','/cards/effect/07.webp'),
+(1,'overheard_answer','Подслушали ответ','buff','luck',NULL,NULL,'R','{"deltaStrength": 150}','+150 (+300 если профиль команды — Удача)','/cards/effect/08.webp'),
+(1,'won_the_button','Выиграли кнопку','buff','luck',NULL,NULL,'R','{"deltaStrength": 200}','+200 (+400 если профиль команды — Удача)','/cards/effect/09.webp'),
+(1,'lost_appeal_bonus','Потеряли плюс по аппелю','debuff','luck',NULL,NULL,'R','{"deltaOpponentStrength": -100}','-100 (-200 если профиль соперника — Мораль)','/cards/effect/10.webp'),
+(1,'predicted_150','Поставили по прогнозам 150 в закрытом раунде','debuff','luck',NULL,NULL,'R','{"deltaOpponentStrength": -150}','-150 (-300 если профиль соперника — Мораль), двойной эффект, если в твоей команде Арсений Прасковьин','/cards/effect/11.webp'),
+(1,'mpi_mixup','Перепутали МПИ','debuff','luck',NULL,NULL,'R','{"deltaOpponentStrength": -200}','-200 (-400 если профиль соперника — Мораль)','/cards/effect/12.webp'),
+(1,'shdk_table_learned','Выучили табличку ШДК','buff','erudition',NULL,NULL,'R','{"deltaStrength": 100}','+100 (+200 если профиль команды — Эрудиция)','/cards/effect/13.webp'),
+(1,'read_pasturo','Прочитали Пастуро','buff','erudition',NULL,NULL,'R','{"deltaStrength": 150}','+150 (+300 если профиль команды — Эрудиция)','/cards/effect/14.webp'),
+(1,'subscribed_bolshakova','Подписались на Большакову','buff','erudition',NULL,NULL,'R','{"deltaStrength": 200}','+200 (+400 если профиль команды — Эрудиция)','/cards/effect/15.webp'),
+(1,'latin_greek_mixup','Перепутали латинский и греческий корень','debuff','erudition',NULL,NULL,'R','{"deltaOpponentStrength": -100}','-100 (-200 если профиль соперника — Удача)','/cards/effect/16.webp'),
+(1,'saved_from_antigrave','Спасли от антигроба','debuff','erudition',NULL,NULL,'R','{"deltaOpponentStrength": -150}','-150 (-300 если профиль соперника — Удача)','/cards/effect/17.webp'),
+(1,'midparty_hangover','Похмелье после мидпати','debuff','erudition',NULL,NULL,'R','{"deltaOpponentStrength": -200}','-200 (-400 если профиль соперника — Удача)','/cards/effect/18.webp');

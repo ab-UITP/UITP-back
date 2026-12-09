@@ -101,11 +101,14 @@ async function main() {
   // ============================== каталог ==============================
   console.log('== каталог ==')
   const catalog = await alice.call('GET', '/catalog')
-  check(catalog.status === 200 && catalog.json?.cards?.length === 15, 'GET /catalog → 15 карт')
+  check(catalog.status === 200 && catalog.json?.cards?.length === 54, 'GET /catalog → 54 карты')
   const playerCards = catalog.json.cards.filter((card) => card.type === 'player')
   const trainerCards = catalog.json.cards.filter((card) => card.type === 'trainer')
-  check(playerCards.length === 9 && trainerCards.length === 2, 'в каталоге 9 игроков и 2 тренера')
+  const effectCards = catalog.json.cards.filter((card) => card.type === 'buff' || card.type === 'debuff')
+  check(playerCards.length === 30 && trainerCards.length === 6 && effectCards.length === 18, 'в каталоге 30 игроков, 6 тренеров и 18 эффектов')
   check(catalog.json.cards.every((card) => typeof card.title === 'string' && card.title.length > 0), 'у всех карт есть title')
+  check(catalog.json.cards.every((card) => typeof card.imagePath === 'string' && card.imagePath.startsWith('/cards/')), 'у всех карт есть ссылка на изображение /cards/…')
+  check(playerCards.every((card) => ['R', 'SR', 'SSR'].includes(card.rarity) && card.baseStrength >= 550), 'у игроков редкость и сила по макетам (550..2000)')
 
   // ============================== создание и приглашение ==============================
   console.log('== матч: приглашение ==')
@@ -131,8 +134,9 @@ async function main() {
   check(joined.status === 200 && joined.json?.phase === 'TRAINER_PICK', 'гость подключился, фаза TRAINER_PICK')
   const deal = joined.json
   check(deal.you.table.length === 3 && deal.you.handP.length === 0, 'раздача: 3 игрока на столе')
-  check(deal.you.handB.length === 2 && deal.you.trainers.length === 2, 'раздача: 2 эффекта и 2 тренера в руке')
-  check(deal.you.deck.players === 6 && deal.you.deck.effects === 2, 'раздача: в колодах 6 игроков и 2 эффекта')
+  check(deal.you.handB.length === 2 && deal.you.trainers.length === 6, 'раздача: 2 эффекта и 6 тренеров в руке')
+  check(deal.you.deck.players === 27 && deal.you.deck.effects === 16, 'раздача: в колодах 27 игроков и 16 эффектов')
+  check(deal.you.table.every((card) => typeof card.art === 'string' && card.art.startsWith('/cards/')), 'карты на столе несут ссылку на изображение')
   check(deal.opponent?.table?.length === 3, 'у соперника тоже 3 на столе')
   const hostView = await alice.call('GET', `/matches/${matchId}/state`)
   check(hostView.json?.youAre === 'host' && hostView.json?.phase === 'TRAINER_PICK' && hostView.json?.status === 'READY', 'хост переведён в READY/TRAINER_PICK')
@@ -215,7 +219,7 @@ async function main() {
   const decided = state.rounds.filter((round) => round.winnerSeat !== null).length
   check(state.scores[0] + state.scores[1] === decided || finish?.reason === 'score', `счёт ${state.scores.join(':')} сходится с историей (${decided} решённых раундов)`)
   if (winnerName) check(winnerName === (finish?.youWon ? state.you.name : state.opponent.name), 'youWon согласован с winnerSeat')
-  check(state.you.table.length + state.you.handP.length + state.you.deck.players <= 9, 'карты не размножились')
+  check(state.you.table.length + state.you.handP.length + state.you.deck.players <= 30, 'карты не размножились')
 
   // ============================== БД: журналы ==============================
   console.log('== БД: журналы ==')

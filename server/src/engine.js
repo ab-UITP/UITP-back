@@ -10,7 +10,7 @@ export function beats(a, b) {
   return !!a && !!b && ELEMENT_CYCLE[a] === b
 }
 
-// Тренер из каталога идёт без стихии → множит всех игроков своей стороны.
+// Тренер усиливает игроков: со стихией — только свою стихию, без стихии — всех.
 export function trainerApplies(trainer, cardElement) {
   return !trainer.element || trainer.element === cardElement
 }
