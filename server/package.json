@@ -9,7 +9,9 @@
   },
   "scripts": {
     "start": "node src/index.js",
-    "smoke": "node test/smoke.mjs"
+    "smoke": "node test/smoke.mjs",
+    "test": "node --test test/engine.test.mjs test/http-passwords.test.mjs",
+    "test:api": "node --test test/api.test.mjs"
   },
   "dependencies": {
     "@noble/hashes": "^1.7.1",

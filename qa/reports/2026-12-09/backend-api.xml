@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="API: health checks database and catalog contains valid public definitions" time="5.807861" classname="test"/>
+	<testcase name="API: anonymous POST /health is rejected (401)" time="0.003580" classname="test"/>
+	<testcase name="API: anonymous GET /auth/login is rejected (405)" time="0.001951" classname="test"/>
+	<testcase name="API: anonymous GET /no-route is rejected (401)" time="0.002671" classname="test"/>
+	<testcase name="API: anonymous GET /me is rejected (401)" time="0.003823" classname="test"/>
+	<testcase name="API: anonymous POST /matches is rejected (401)" time="0.004345" classname="test"/>
+	<testcase name="AUTH: reject invalid login &amp;quot;&amp;quot;" time="0.003464" classname="test"/>
+	<testcase name="AUTH: reject invalid login &amp;quot;ab&amp;quot;" time="0.003443" classname="test"/>
+	<testcase name="AUTH: reject invalid login &amp;quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&amp;quot;" time="0.002809" classname="test"/>
+	<testcase name="AUTH: reject invalid login &amp;quot;Аня&amp;quot;" time="0.002546" classname="test"/>
+	<testcase name="AUTH: reject invalid login &amp;quot;a'; DROP TABLE users;--&amp;quot;" time="0.002396" classname="test"/>
+	<testcase name="AUTH: duplicate login is rejected case-insensitively" time="1.954125" classname="test"/>
+	<testcase name="AUTH: short password, wrong password, and SQL-shaped login fail" time="1.963226" classname="test"/>
+	<testcase name="REGRESSION B02: registration rejects null body with 4xx" time="0.002565" classname="test" failure="expected 4xx, got 500: {&amp;quot;error&amp;quot;:&amp;quot;INTERNAL&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;&amp;quot;}">
+		<failure type="testCodeFailure" message="expected 4xx, got 500: {&amp;quot;error&amp;quot;:&amp;quot;INTERNAL&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;&amp;quot;}">
+[Error [ERR_TEST_FAILURE]: expected 4xx, got 500: {"error":"INTERNAL","message":""}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: expected 4xx, got 500: {"error":"INTERNAL","message":""}
+      at TestContext.&lt;anonymous> (UITP-back/server/test/api.test.mjs:89:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="REGRESSION B02: registration rejects array login with 4xx" time="1.949099" classname="test" failure="expected 4xx, got 201: {&amp;quot;name&amp;quot;:&amp;quot;qa_mxg8lsr1_coerced&amp;quot;}">
+		<failure type="testCodeFailure" message="expected 4xx, got 201: {&amp;quot;name&amp;quot;:&amp;quot;qa_mxg8lsr1_coerced&amp;quot;}">
+[Error [ERR_TEST_FAILURE]: expected 4xx, got 201: {"name":"qa_mxg8lsr1_coerced"}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: expected 4xx, got 201: {"name":"qa_mxg8lsr1_coerced"}
+      at TestContext.&lt;anonymous> (UITP-back/server/test/api.test.mjs:89:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="REGRESSION B02: registration rejects object password with 4xx" time="1.927296" classname="test" failure="expected 4xx, got 201: {&amp;quot;name&amp;quot;:&amp;quot;qa_mxg8lsr1_object&amp;quot;}">
+		<failure type="testCodeFailure" message="expected 4xx, got 201: {&amp;quot;name&amp;quot;:&amp;quot;qa_mxg8lsr1_object&amp;quot;}">
+[Error [ERR_TEST_FAILURE]: expected 4xx, got 201: {"name":"qa_mxg8lsr1_object"}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: expected 4xx, got 201: {"name":"qa_mxg8lsr1_object"}
+      at TestContext.&lt;anonymous> (UITP-back/server/test/api.test.mjs:89:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="AUTH: malformed JSON is 400 and API stays alive" time="0.006210" classname="test"/>
+	<testcase name="SESSION: bad UUID and expired session cannot access me" time="3.757697" classname="test"/>
+	<testcase name="SESSION: login creates a new session; logout invalidates copied cookie" time="8.179850" classname="test"/>
+	<testcase name="MATCH: invitation code is hashed in DB and outsider sees lobby only" time="0.129526" classname="test"/>
+	<testcase name="MATCH: outsider without correct invitation is rejected" time="0.043818" classname="test"/>
+	<testcase name="MATCH: concurrent guests cannot occupy the same seat twice" time="0.113986" classname="test"/>
+	<testcase name="MATCH: rejoin is idempotent and code grants no outsider access after start" time="0.131529" classname="test"/>
+	<testcase name="ACCESS: stranger cannot moves in another match" time="0.087279" classname="test"/>
+	<testcase name="ACCESS: stranger cannot surrender in another match" time="0.080888" classname="test"/>
+	<testcase name="ACCESS: stranger cannot leave in another match" time="0.082444" classname="test"/>
+	<testcase name="PRIVACY: neither player receives opponent hand or deck in any initial view" time="0.098823" classname="test"/>
+	<testcase name="MOVES: wrong phase, foreign card and missing move id do not mutate state" time="0.164045" classname="test"/>
+	<testcase name="MOVES: simultaneous duplicate clientMoveId applies exactly once" time="0.152044" classname="test"/>
+	<testcase name="MOVES: reused clientMoveId with another payload cannot apply another trainer" time="0.211604" classname="test"/>
+	<testcase name="MOVES: illegal effect targets, duplicate cards, and missing hand cards are rejected" time="0.337832" classname="test"/>
+	<testcase name="REGRESSION B04: non-array effects must be rejected without committing an empty move" time="0.332928" classname="test" failure="Expected values to be strictly equal:201 !== 400">
+		<failure type="testCodeFailure" message="Expected values to be strictly equal:201 !== 400">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
+
+201 !== 400
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.&lt;anonymous> (UITP-back/server/test/api.test.mjs:189:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="REGRESSION B01: real API includes exact buff/debuff values in round calculation" time="0.568084" classname="test"/>
+	<testcase name="REFILL: wrong discard, duplicate placement and foreign card do not commit" time="0.440869" classname="test"/>
+	<testcase name="MATCH: simultaneous ready resolves only once; both clients receive consistent totals" time="0.336781" classname="test"/>
+	<testcase name="LONG-POLL: waits for an actual move then returns a newer version" time="0.289863" classname="test"/>
+	<testcase name="MATCH: surrender is idempotent and winner is correct for both viewers" time="0.177650" classname="test"/>
+	<testcase name="MATCH: cancellation and leaving award the documented result" time="0.272256" classname="test"/>
+	<testcase name="REGRESSION B05: null moves body returns 4xx, not an internal error" time="0.091357" classname="test" failure="expected 4xx, got 500: {&amp;quot;error&amp;quot;:&amp;quot;INTERNAL&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;&amp;quot;}">
+		<failure type="testCodeFailure" message="expected 4xx, got 500: {&amp;quot;error&amp;quot;:&amp;quot;INTERNAL&amp;quot;,&amp;quot;message&amp;quot;:&amp;quot;&amp;quot;}">
+[Error [ERR_TEST_FAILURE]: expected 4xx, got 500: {"error":"INTERNAL","message":""}] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: expected 4xx, got 500: {"error":"INTERNAL","message":""}
+      at TestContext.&lt;anonymous> (UITP-back/server/test/api.test.mjs:254:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+}
+		</failure>
+	</testcase>
+	<!-- tests 39 -->
+	<!-- suites 0 -->
+	<!-- pass 34 -->
+	<!-- fail 5 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 29968.852 -->
+</testsuites>

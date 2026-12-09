@@ -1,0 +1,19 @@
+name: uitp-qa-publish-20261209
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cardgame
+      POSTGRES_USER: cardgame
+      POSTGRES_PASSWORD: cardgame
+    ports:
+      - "127.0.0.1:55439:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ../card-game-db/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cardgame -d cardgame"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

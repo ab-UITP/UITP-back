@@ -1,0 +1,80 @@
+<testsuites id="" name="" tests="10" failures="1" skipped="0" errors="0" time="118.524712">
+<testsuite name="e2e.spec.mjs" timestamp="2026-12-09T14:22:44.215Z" hostname="" tests="10" failures="1" skipped="0" time="113.569" errors="0">
+<testcase name="E01: registration, reload, logout and login work in the actual browser" classname="e2e.spec.mjs" time="11.178">
+</testcase>
+<testcase name="E02: password mismatch blocks registration with a visible explanation" classname="e2e.spec.mjs" time="1.428">
+</testcase>
+<testcase name="E03: invalid invitation has a clear escape back to menu" classname="e2e.spec.mjs" time="5.218">
+</testcase>
+<testcase name="E04: unknown route shows the 404 page" classname="e2e.spec.mjs" time="1.942">
+</testcase>
+<testcase name="E05: both players complete a real match entirely through the UI" classname="e2e.spec.mjs" time="22.835">
+</testcase>
+<testcase name="E06: reload restores a running match, surrender updates both players" classname="e2e.spec.mjs" time="19.905">
+</testcase>
+<testcase name="E07 / F04: rejected trainer request releases waiting and lets player retry" classname="e2e.spec.mjs" time="24.716">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|browser-evidence\e2e-E07-F04-rejected-train-3da44-iting-and-lets-player-retry\test-failed-1.png]]
+
+[[ATTACHMENT|browser-evidence\e2e-E07-F04-rejected-train-3da44-iting-and-lets-player-retry\test-failed-2.png]]
+
+[[ATTACHMENT|browser-evidence\e2e-E07-F04-rejected-train-3da44-iting-and-lets-player-retry\error-context.md]]
+
+[[ATTACHMENT|browser-evidence\e2e-E07-F04-rejected-train-3da44-iting-and-lets-player-retry\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeEnabled() failed" type="expect.toBeEnabled">
+<![CDATA[  e2e.spec.mjs:79:1 › E07 / F04: rejected trainer request releases waiting and lets player retry ───
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByRole('button', { name: 'Взять тренера и начать' })
+    Expected: enabled
+    Received: disabled
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toBeEnabled" with timeout 8000ms
+      - waiting for getByRole('button', { name: 'Взять тренера и начать' })
+        20 × locator resolved to <button pc37="" disabled type="button" data-pc-name="button" data-p-disabled="true" data-pc-section="root" aria-label="Взять тренера и начать" class="p-button p-component p-button-loading">…</button>
+           - unexpected value "disabled"
+
+
+      82 |     await p.route('**/api/v1/matches/*/moves',route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'UNAVAILABLE',message:'Temporary outage'})}))
+      83 |     await p.locator('.trainers button.gcard').first().click();await p.getByRole('button',{name:'Взять тренера и начать'}).click()
+    > 84 |     await expect(p.getByRole('button',{name:'Взять тренера и начать'})).toBeEnabled()
+         |                                                                         ^
+      85 |     await expect(p.locator('body')).toContainText(/ошиб|повтор|Temporary outage/i)
+      86 |   }finally{await Promise.all(contexts.map(c=>c.close()))}
+      87 | })
+        at UITP-back/qa\e2e.spec.mjs:84:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\browser-evidence\e2e-E07-F04-rejected-train-3da44-iting-and-lets-player-retry\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    artifacts\browser-evidence\e2e-E07-F04-rejected-train-3da44-iting-and-lets-player-retry\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: artifacts\browser-evidence\e2e-E07-F04-rejected-train-3da44-iting-and-lets-player-retry\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    artifacts\browser-evidence\e2e-E07-F04-rejected-train-3da44-iting-and-lets-player-retry\trace.zip
+    Usage:
+
+        npx playwright show-trace artifacts\browser-evidence\e2e-E07-F04-rejected-train-3da44-iting-and-lets-player-retry\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="E08: a third player cannot enter a started match" classname="e2e.spec.mjs" time="22.76">
+</testcase>
+<testcase name="E09: server outage can be retried without reloading the page" classname="e2e.spec.mjs" time="2.309">
+</testcase>
+<testcase name="E10: registration screen remains usable at mobile width" classname="e2e.spec.mjs" time="1.278">
+</testcase>
+</testsuite>
+</testsuites>

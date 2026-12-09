@@ -1,0 +1,559 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for modules/Game/rules/catalog.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../prettify.css" />
+    <link rel="stylesheet" href="../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../index.html">All files</a> / <a href="index.html">modules/Game/rules</a> catalog.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">96.55% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>28/29</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">88.88% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>8/9</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">96.15% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>25/26</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">756x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">70x</span>
+<span class="cline-any cline-yes">70x</span>
+<span class="cline-any cline-yes">1022x</span>
+<span class="cline-any cline-yes">1022x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">70x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">42x</span>
+<span class="cline-any cline-yes">42x</span>
+<span class="cline-any cline-yes">420x</span>
+<span class="cline-any cline-yes">420x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">84x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">252x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// Каталог карт «Полифест 2026» по макетам из PDF. Настоящий каталог будет отдавать сервер: GET /catalog.
+// Картинки лежат в public/cards, их нарезали из PDF с макетами (тренеры, бафы и дебафы, игроки трёх редкостей).
+import type { EffectCard, Element, PlayerCard, TrainerCard } from '../types/game.types'
+import { ELS } from './strength'
+&nbsp;
+const CARDS_URL = '/cards'
+&nbsp;
+type Rarity = PlayerCard['rar']
+&nbsp;
+// Сила одного игрока по редкостям: [R, SR, SSR]. Порядок как на макетах: 10 игроков на стихию.
+const PLAYERS: Record&lt;Element, [string, string, [number, number, number]][]&gt; = {
+  morality: [
+    ['Максим Лаврентьев', 'Дедовщина: +100 за каждого студента в команде противника', [600, 900, 1200]],
+    ['Даша Жукова', 'Обнимашки: +50 каждому тиммейту', [650, 950, 1300]],
+    ['Николай Зотов', 'Заебись, прогрев: Защита команды от дебаффов на мораль', [700, 1100, 1400]],
+    ['Настя Каганович', 'ЛВП: Ловко возьми поликарту из руки соперника и положи в сброс', [750, 1150, 1500]],
+    ['Миша Акулов', 'Правка в регламенте: 1 раз за игру разыграйте дебафф как бафф или наоборот', [800, 1200, 1600]],
+    ['Даня Чеченин', 'Трансферные слухи: соперник показывает карты в руке', [850, 1300, 1700]],
+    ['Гриша Кострюков', 'Лучше поездом: +100, если приехали на поезде', [900, 1400, 1800]],
+    ['Илья Орлов', 'Лови рояль: +1 за каждую букву в словосочетании "Илья Орлов" на столе', [1000, 1500, 2000]],
+    ['Руслан Алиев', 'Библейский свояк: +200 от высших сил один раз за игру', [950, 1450, 1900]],
+    ['Дина Кошмухамбетова', 'Тёщин язык: +700 за полностью женскую команду', [550, 800, 1100]],
+  ],
+  luck: [
+    ['Стас Хамидулин', 'Жажда: +200 за использование баффа "Халявный энергетик"', [800, 1200, 1600]],
+    ['Летта Вишнякова', 'На опыте: +100 за каждого игрока в молодежном зачете', [550, 800, 1100]],
+    ['Федор Ососов', 'На крыльях свэга: Защита команды от дебаффов на удачу', [600, 900, 1200]],
+    ['Даня Гаврилов', 'Дракоша: +100 за каждого студента в команде', [650, 950, 1300]],
+    ['Варя Капитульская', 'Школьные друзья: +150 в команде с Тимуром Трубачевым', [700, 1100, 1400]],
+    ['Арсений Прасковьин', 'Жмём от груди: +150, если уже получал +150 в этом раунде', [750, 1150, 1500]],
+    ['Семен Попов', 'Я Семён Попов: +2000, если вы Семен Попов (реально)', [850, 1300, 1700]],
+    ['Артур Бостонбаев', 'БОБС Community: +200, если тренер — Сергей Шеремет', [900, 1400, 1800]],
+    ['Даня Боинчану', 'Разрушитель МПИ: Дебафф "Перепутали МПИ" превращается в бафф', [950, 1450, 1900]],
+    ['Игорь Ломовацкий', 'Череп кабана: +200 за использование баффа "Командная кричалка"', [1000, 1500, 2000]],
+  ],
+  erudition: [
+    ['Витя Вега', 'Передаем привет: +100 одному из тиммейтов до конца игры', [550, 800, 1100]],
+    ['Юлия Лапшина', 'Вшэстером: +100 в раунде с 6 игроками', [600, 900, 1200]],
+    ['Дмитрий Хмыров', 'Rap God: +100, если напоёшь любой трек Dimasso Records', [650, 950, 1300]],
+    ['Алёна Свепарская', 'Гёрл-босс: Защита команды от дебаффов на эрудицию', [700, 1100, 1400]],
+    ['Артём Трубников', 'Писят два: +52 за каждого тиммейта нижегородца', [750, 1150, 1500]],
+    ['Ярослав Кудымов', 'Отписки: +200, если ведете тг-канал', [800, 1200, 1600]],
+    ['Тимур Трубачёв', 'Школьные друзья: +150 в команде с Варей Капитульской', [850, 1300, 1700]],
+    ['Петр Федосов', 'Босой Самсон: -200, если играющий не снял обувь', [900, 1400, 1800]],
+    ['Андрей Шинкаренко', 'Последний Шанс: +150, если проигрываешь по раундам', [950, 1450, 1900]],
+    ['Алексей Погорелов', 'Дизбанд на пике: +100, если уходит из команды после этого раунда', [1000, 1500, 2000]],
+  ],
+}
+const ELEMENT_OFFSET: Record&lt;Element, number&gt; = { morality: 0, luck: 10, erudition: 20 }
+const RARITY_FOLDER: Record&lt;Rarity, string&gt; = { R: 'r', SR: 'sr', SSR: 'ssr' }
+const RARITY_INDEX: Record&lt;Rarity, 0 | 1 | 2&gt; = { R: 0, SR: 1, SSR: 2 }
+// На каждую стихию: 5 карт R, 3 SR и 2 SSR, как в прототипе
+const RARITY_SPLIT: Rarity[] = ['R', 'R', 'R', 'R', 'R', 'SR', 'SR', 'SR', 'SSR', 'SSR']
+&nbsp;
+const TRAINERS: [Element, string][] = [
+  ['morality', 'Михаил Савченков'],
+  ['morality', 'Маша Аристова'],
+  ['luck', 'Сергей Терентьев'],
+  ['luck', 'Сергей Шеремет'],
+  ['erudition', 'Александра Грушина'],
+  ['erudition', 'Ася Самойлова'],
+]
+&nbsp;
+// [вид, стихия карты, название, базовое значение, текст с макета]
+const EFFECTS: [EffectCard['kind'], Element, string, number, string][] = [
+  ['buff', 'morality', 'Командная кричалка', 100, '+100 (+200 если профиль команды — Мораль)'],
+  ['buff', 'morality', 'Победа в загадочной пятнице', 150, '+150 (+300 если профиль команды — Мораль)'],
+  ['buff', 'morality', 'Погладили Шмеля', 200, '+200 (+400 если профиль команды Мораль). x2, если в команде Семен Попов'],
+  ['debuff', 'morality', 'Забыли сдать бланк', 100, '-100 (-200 если профиль соперника — Эрудиция)'],
+  ['debuff', 'morality', 'Капитанский неотбор', 150, '-150 (-300 если профиль соперника — Эрудиция)'],
+  ['debuff', 'morality', 'Опоздание на первый тур', 200, '-200 (-400 если профиль соперника — Эрудиция)'],
+  ['buff', 'luck', 'Халявный энергетик', 100, '+100 (+200 если профиль команды — Удача)'],
+  ['buff', 'luck', 'Подслушали ответ', 150, '+150 (+300 если профиль команды — Удача)'],
+  ['buff', 'luck', 'Выиграли кнопку', 200, '+200 (+400 если профиль команды — Удача)'],
+  ['debuff', 'luck', 'Потеряли плюс по аппелю', 100, '-100 (-200 если профиль соперника — Мораль)'],
+  ['debuff', 'luck', 'Поставили по прогнозам 150 в закрытом раунде', 150, '-150 (-300 если профиль соперника — Мораль), двойной эффект, если в твоей команде Арсений Прасковьин'],
+  ['debuff', 'luck', 'Перепутали МПИ', 200, '-200 (-400 если профиль соперника — Мораль)'],
+  ['buff', 'erudition', 'Выучили табличку ШДК', 100, '+100 (+200 если профиль команды — Эрудиция)'],
+  ['buff', 'erudition', 'Прочитали Пастуро', 150, '+150 (+300 если профиль команды — Эрудиция)'],
+  ['buff', 'erudition', 'Подписались на Большакову', 200, '+200 (+400 если профиль команды — Эрудиция)'],
+  ['debuff', 'erudition', 'Перепутали латинский и греческий корень', 100, '-100 (-200 если профиль соперника — Удача)'],
+  ['debuff', 'erudition', 'Спасли от антигроба', 150, '-150 (-300 если профиль соперника — Удача)'],
+  ['debuff', 'erudition', 'Похмелье после мидпати', 200, '-200 (-400 если профиль соперника — Удача)'],
+]
+&nbsp;
+export const CARD_BACKS = {
+  player: `${CARDS_URL}/back-player.webp`,
+  trainer: `${CARDS_URL}/back-trainer.webp`,
+  effect: `${CARDS_URL}/back-effect.webp`,
+}
+&nbsp;
+const slot = (n: number) =&gt; String(n).padStart(2, '0')
+&nbsp;
+export interface CatalogRandom {
+  next: () =&gt; number
+  nextId: () =&gt; number
+}
+&nbsp;
+export function shuffle&lt;T&gt;(items: T[], random: CatalogRandom): T[] {
+  const result = items.slice()
+  for (let i = result.length - 1; i &gt; 0; i--) {
+    const j = Math.floor(random.next() * (i + 1))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+&nbsp;
+export function makePlayers(random: CatalogRandom): PlayerCard[] {
+  const players: PlayerCard[] = []
+  for (const el of ELS) {
+    const rarities = shuffle(RARITY_SPLIT, random)
+    PLAYERS[el].forEach(([name, perk, strengths], i) =&gt; {
+      const rar = rarities[i]
+      players.push({
+        id: random.nextId(),
+        kind: 'player',
+        el,
+        name,
+        str: strengths[RARITY_INDEX[rar]],
+        rar,
+        perk,
+        art: `${CARDS_URL}/player/${RARITY_FOLDER[rar]}/${slot(ELEMENT_OFFSET[el] + i + 1)}.webp`,
+      })
+    })
+  }
+  return shuffle(players, random)
+}
+&nbsp;
+export function makeTrainers(random: CatalogRandom): TrainerCard[] {
+  return TRAINERS.map(([el, name], i) =&gt; ({
+    id: random.nextId(),
+    kind: 'trainer',
+    el,
+    name,
+    coef: 1.5,
+    perk: 'x1.5 игрокам со стихией ' + { morality: 'Мораль', erudition: 'Эрудиция', luck: 'Удача' }[el],
+    art: `${CARDS_URL}/trainer/${slot(i + 1)}.webp`,
+  }))
+}
+&nbsp;
+export function makeEffects(random: CatalogRandom): EffectCard[] {
+  return shuffle(
+    EFFECTS.map(([kind, el, name, val, perk], i) =&gt; ({
+      id: random.nextId(),
+      kind,
+      el,
+      name,
+      val,
+      perk,
+      art: `${CARDS_URL}/effect/${slot(i + 1)}.webp`,
+    })),
+    random,
+  )
+}
+&nbsp;
+export function <span class="fstat-no" title="function not covered" >perkText(c</span>ard: EffectCard): string {
+<span class="cstat-no" title="statement not covered" >  return card.perk</span>
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-09T14:20:17.854Z
+            </div>
+        <script src="../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../sorter.js"></script>
+        <script src="../../../block-navigation.js"></script>
+    </body>
+</html>
+    

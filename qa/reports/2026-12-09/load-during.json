@@ -1,0 +1,72 @@
+[
+  {
+    "pid": 419,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  },
+  {
+    "pid": 805,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  },
+  {
+    "pid": 820,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  },
+  {
+    "pid": 1080,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  },
+  {
+    "pid": 1081,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  },
+  {
+    "pid": 1082,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  },
+  {
+    "pid": 1113,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  },
+  {
+    "pid": 1114,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  },
+  {
+    "pid": 1115,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  },
+  {
+    "pid": 1116,
+    "state": "idle in transaction",
+    "wait_event_type": "Client",
+    "wait_event": "ClientRead",
+    "query": "BEGIN"
+  }
+]
