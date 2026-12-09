@@ -1,0 +1,205 @@
+{
+  "generated": "2026-12-09T14:43:01.034Z",
+  "applicationRevisions": {
+    "backend": "88dd8b13e465d5792b81652150bb69c93c008e06",
+    "frontend": "1dad934baccbd7643627a7ef04ce4b7da0fec50d"
+  },
+  "frontend": {
+    "tests": 111,
+    "passed": 108,
+    "failed": 3,
+    "coverage": {
+      "lines": {
+        "total": 686,
+        "covered": 587,
+        "skipped": 0,
+        "pct": 85.56
+      },
+      "statements": {
+        "total": 845,
+        "covered": 713,
+        "skipped": 0,
+        "pct": 84.37
+      },
+      "functions": {
+        "total": 304,
+        "covered": 235,
+        "skipped": 0,
+        "pct": 77.3
+      },
+      "branches": {
+        "total": 725,
+        "covered": 533,
+        "skipped": 0,
+        "pct": 73.51
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "backendCoverage": {
+    "lines": {
+      "total": 1424,
+      "covered": 1392,
+      "skipped": 0,
+      "pct": 97.75
+    },
+    "statements": {
+      "total": 1424,
+      "covered": 1392,
+      "skipped": 0,
+      "pct": 97.75
+    },
+    "functions": {
+      "total": 91,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 588,
+      "covered": 519,
+      "skipped": 0,
+      "pct": 88.26
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "browser": {
+    "startTime": "2026-12-09T14:22:44.080Z",
+    "duration": 118524.712,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "load": {
+    "passed": false,
+    "matchesRequested": 20,
+    "players": 40,
+    "error": "TimeoutError: The operation was aborted due to timeout",
+    "stack": "TimeoutError: The operation was aborted due to timeout\n    at node:internal/deps/undici/undici:13510:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async call (UITP-back/qa/load.mjs:19:13)\n    at async UITP-back/qa/load.mjs:36:46\n    at async Promise.all (index 0)\n    at async UITP-back/qa/load.mjs:35:15",
+    "timings": [],
+    "errors": [],
+    "scope": "Concurrent match creation failed; later gameplay stages were blocked."
+  },
+  "validation": {
+    "api": {
+      "name": "api",
+      "started": "2026-12-09T14:42:19.727Z",
+      "finished": "2026-12-09T14:42:49.805Z",
+      "exitCode": 1
+    },
+    "build": {
+      "name": "build",
+      "started": "2026-12-09T14:42:49.807Z",
+      "finished": "2026-12-09T14:42:57.448Z",
+      "exitCode": 2
+    },
+    "unit": {
+      "name": "unit",
+      "started": "2026-12-09T14:19:50.915Z",
+      "finished": "2026-12-09T14:20:06.311Z",
+      "exitCode": 0
+    },
+    "frontend": {
+      "name": "frontend",
+      "started": "2026-12-09T14:20:06.312Z",
+      "finished": "2026-12-09T14:20:18.796Z",
+      "exitCode": 1
+    },
+    "types": {
+      "name": "types",
+      "started": "2026-12-09T14:20:18.797Z",
+      "finished": "2026-12-09T14:20:33.286Z",
+      "exitCode": 2
+    },
+    "qa-types": {
+      "name": "qa-types",
+      "started": "2026-12-09T14:20:33.287Z",
+      "finished": "2026-12-09T14:20:42.137Z",
+      "exitCode": 2
+    },
+    "lint": {
+      "name": "lint",
+      "started": "2026-12-09T14:20:42.138Z",
+      "finished": "2026-12-09T14:21:07.936Z",
+      "exitCode": 0
+    },
+    "smoke": {
+      "name": "smoke",
+      "started": "2026-12-09T14:22:00.428Z",
+      "finished": "2026-12-09T14:22:43.046Z",
+      "exitCode": 0
+    },
+    "e2e": {
+      "name": "e2e",
+      "started": "2026-12-09T14:22:43.046Z",
+      "finished": "2026-12-09T14:24:42.838Z",
+      "exitCode": 1
+    },
+    "load": {
+      "name": "load",
+      "started": "2026-12-09T14:24:42.839Z",
+      "finished": "2026-12-09T14:24:53.872Z",
+      "exitCode": 1
+    },
+    "report": {
+      "name": "report",
+      "started": "2026-12-09T14:24:56.325Z",
+      "finished": "2026-12-09T14:24:58.002Z",
+      "exitCode": 0
+    }
+  },
+  "suites": [
+    {
+      "name": "Бэкенд: unit",
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "Бэкенд: HTTP и PostgreSQL",
+      "total": 39,
+      "passed": 34,
+      "failed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "Фронтенд: Vitest",
+      "total": 111,
+      "passed": 108,
+      "failed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "Браузер: Chrome / Playwright",
+      "total": 10,
+      "passed": 9,
+      "failed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "Нагрузка: 20 матчей",
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0
+    }
+  ],
+  "totals": {
+    "total": 195,
+    "passed": 185,
+    "failed": 10,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0"?><testsuites><testsuite name="Concurrent load" tests="1" failures="1"><testcase name="20 simultaneous matches / 40 players" classname="Load"><failure message="TimeoutError: The operation was aborted due to timeout">TimeoutError: The operation was aborted due to timeout
+    at node:internal/deps/undici/undici:13510:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async call (UITP-back/qa/load.mjs:19:13)
+    at async UITP-back/qa/load.mjs:36:46
+    at async Promise.all (index 0)
+    at async UITP-back/qa/load.mjs:35:15</failure></testcase></testsuite></testsuites>

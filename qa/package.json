@@ -1,0 +1,10 @@
+{
+  "name": "uitp-local-qa",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "c8": "^10.1.3",
+    "junit-report-merger": "^8.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+
+qa/node_modules/
+qa/artifacts/
+qa/.venv/
+qa/__pycache__/

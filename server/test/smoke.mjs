@@ -234,7 +234,7 @@ async function main() {
 
   // ============================== БД: журналы ==============================
   console.log('== БД: журналы ==')
-  const db = new pg.Client({ host: process.env.PGHOST || '/tmp', port: Number(process.env.PGPORT) || 5433, user: 'cardgame', password: 'cardgame', database: 'cardgame' })
+  const db = new pg.Client({ host: process.env.PGHOST || '/tmp', port: Number(process.env.PGPORT) || 5433, user: process.env.PGUSER || 'cardgame', password: process.env.PGPASSWORD || 'cardgame', database: process.env.PGDATABASE || 'cardgame' })
   await db.connect()
   const moves = await db.query('SELECT move_type, count(*)::int AS n FROM match_moves WHERE match_id = $1 GROUP BY move_type', [matchId])
   const byType = Object.fromEntries(moves.rows.map((row) => [row.move_type, row.n]))

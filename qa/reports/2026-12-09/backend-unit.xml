@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="RULE: morality beats erudition, never reverse/self/null" time="0.002152" classname="test"/>
+	<testcase name="RULE: erudition beats luck, never reverse/self/null" time="0.000150" classname="test"/>
+	<testcase name="RULE: luck beats morality, never reverse/self/null" time="0.000077" classname="test"/>
+	<testcase name="RULE: universal and elemental trainers apply to the intended cards" time="0.000140" classname="test"/>
+	<testcase name="RULE: team element is based on average, not sum or card count" time="0.000283" classname="test"/>
+	<testcase name="RULE: elemental trainer can change the team element" time="0.000118" classname="test"/>
+	<testcase name="RULE: exact base, trainer, advantage and rounding" time="0.003233" classname="test"/>
+	<testcase name="RULE: matching buff and superior debuff have x1.25 multipliers" time="0.000260" classname="test"/>
+	<testcase name="RULE: effects with absent targets do not affect total" time="0.000522" classname="test"/>
+	<testcase name="RULE: engine effect contract produces a finite buff result" time="0.000200" classname="test"/>
+	<testcase name="RULE: match outcome [1,1] / 2 rounds" time="0.000231" classname="test"/>
+	<testcase name="RULE: match outcome [3,0] / 3 rounds" time="0.000086" classname="test"/>
+	<testcase name="RULE: match outcome [0,3] / 3 rounds" time="0.000065" classname="test"/>
+	<testcase name="RULE: match outcome [2,2] / 4 rounds" time="0.000063" classname="test"/>
+	<testcase name="RULE: match outcome [1,1] / 4 rounds" time="0.000057" classname="test"/>
+	<testcase name="RULE: match outcome [2,1] / 4 rounds" time="0.000057" classname="test"/>
+	<testcase name="RULE: seeded shuffle is reproducible, preserves input and contains every card once" time="0.000484" classname="test"/>
+	<testcase name="HTTP: JSON parsing supports split UTF-8 chunks and empty body" time="0.005033" classname="test"/>
+	<testcase name="HTTP: malformed JSON is rejected" time="0.001566" classname="test"/>
+	<testcase name="HTTP: body limit is enforced" time="0.000423" classname="test"/>
+	<testcase name="HTTP: JSON responses are not cached and preserve Unicode" time="0.000246" classname="test"/>
+	<testcase name="SESSION: cookie parser handles other cookies and missing session" time="0.000295" classname="test"/>
+	<testcase name="SESSION: HttpOnly / SameSite / Secure and logout cookie" time="0.000299" classname="test"/>
+	<testcase name="HTTP: default and forwarded public origin" time="0.000129" classname="test"/>
+	<testcase name="PASSWORD: salts differ, correct Unicode password verifies, wrong password fails" time="14.924673" classname="test"/>
+	<testcase name="PASSWORD: invalid PHC fails closed: null" time="0.000302" classname="test"/>
+	<testcase name="PASSWORD: invalid PHC fails closed: " time="0.000355" classname="test"/>
+	<testcase name="PASSWORD: invalid PHC fails closed: not-a-hash" time="0.000168" classname="test"/>
+	<testcase name="PASSWORD: invalid PHC fails closed: $argon2id$v=18$m=8,t=1,p=1$AA$AA" time="0.000156" classname="test"/>
+	<testcase name="CATALOG: effect value {}" time="0.000310" classname="test"/>
+	<testcase name="CATALOG: effect value {&amp;quot;effect&amp;quot;:{&amp;quot;deltaStrength&amp;quot;:3}}" time="0.000153" classname="test"/>
+	<testcase name="CATALOG: effect value {&amp;quot;effect&amp;quot;:{&amp;quot;deltaOpponentStrength&amp;quot;:-2}}" time="0.000143" classname="test"/>
+	<testcase name="CATALOG: effect value {&amp;quot;effect&amp;quot;:{&amp;quot;deltaStrength&amp;quot;:&amp;quot;4&amp;quot;}}" time="0.000135" classname="test"/>
+	<testcase name="CATALOG: view contains only public fields and numeric coefficient" time="0.000536" classname="test"/>
+	<!-- tests 34 -->
+	<!-- suites 0 -->
+	<!-- pass 34 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 15256.0679 -->
+</testsuites>

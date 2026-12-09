@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="111" failures="3" errors="0" time="4.3351477">
+    <testsuite name="tests/application.spec.ts" timestamp="2026-12-09T14:20:17.076Z" hostname="ASUS_Vivobook" tests="7" failures="0" errors="0" skipped="0" time="2.7432508">
+        <testcase classname="tests/application.spec.ts" name="APP: guest sees registration; authenticated player sees their name" time="0.2953962">
+        </testcase>
+        <testcase classname="tests/application.spec.ts" name="APP: creation preserves invitation token in route" time="0.071769">
+        </testcase>
+        <testcase classname="tests/application.spec.ts" name="APP: invitation route asks an unauthenticated user to log in" time="0.1069436">
+        </testcase>
+        <testcase classname="tests/application.spec.ts" name="APP: lobby renders complete invitation and cancel returns to menu" time="0.0798444">
+        </testcase>
+        <testcase classname="tests/application.spec.ts" name="APP: closed invitation offers a return to menu" time="0.0563631">
+        </testcase>
+        <testcase classname="tests/application.spec.ts" name="APP: 404 route explains the missing page" time="0.0229243">
+        </testcase>
+        <testcase classname="tests/application.spec.ts" name="APP: joining transitions from invitation through found screen to game, and cancellation leaves playing intact" time="2.1057978">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/components.spec.ts" timestamp="2026-12-09T14:20:17.098Z" hostname="ASUS_Vivobook" tests="26" failures="2" errors="0" skipped="0" time="1.4004224">
+        <testcase classname="tests/components.spec.ts" name="Authentication form &gt; does not submit an empty form" time="0.2589985">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Authentication form &gt; requires matching passwords and shows a useful message" time="0.1472554">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Authentication form &gt; submits trimmed login and preserves the password" time="0.1250607">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Authentication form &gt; prevents double registration while request is pending" time="0.1107118">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Authentication form &gt; renders server error as text rather than HTML and allows retry" time="0.1358601">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Authentication form &gt; switches to login without requiring repeated password" time="0.1009817">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Connection gate &gt; shows loading while health is pending" time="0.0142721">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Connection gate &gt; reveals its content only after health success" time="0.0319035">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Connection gate &gt; shows outage and recovers on retry" time="0.0271371">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Card rendering and keyboard semantics &gt; interactive card is a button with pressed and disabled states" time="0.008395">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Card rendering and keyboard semantics &gt; escapes card title and displays strength" time="0.0055956">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Card rendering and keyboard semantics &gt; renders buff effect meaning" time="0.0047188">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Card rendering and keyboard semantics &gt; renders debuff effect meaning" time="0.0043403">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Game screens &gt; trainer confirmation requires a selection and calls the action" time="0.0262628">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Game screens &gt; round board renders waiting state and disables ready" time="0.0594145">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Game screens &gt; round board emits surrender without ending a match by itself" time="0.0504725">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Game screens &gt; refill requires discard and explains the actual draw" time="0.0341254">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Game screens &gt; refill distinguishes the last draw without effects" time="0.0285313">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Game screens &gt; REGRESSION F03: refill confirmation is disabled after submission / while waiting" time="0.0323475">
+            <failure message="expected undefined to be defined" type="AssertionError">
+AssertionError: expected undefined to be defined
+ ❯ tests/components.spec.ts:76:336
+            </failure>
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Game screens &gt; reveal uses server calculation instead of local forecast" time="0.0424294">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Game screens &gt; result shows victory and emits menu action" time="0.0357835">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Game screens &gt; REGRESSION F02: a drawn match is labelled as a draw" time="0.0223018">
+            <failure message="expected &apos;Поражение&apos; to be &apos;Ничья&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;Поражение&apos; to be &apos;Ничья&apos; // Object.is equality
+
+Expected: &quot;Ничья&quot;
+Received: &quot;Поражение&quot;
+
+ ❯ tests/components.spec.ts:79:287
+            </failure>
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Invitations and match creation &gt; valid invitation allows joining and emits the action" time="0.0166883">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Invitations and match creation &gt; unavailable invitation hides join" time="0.015491">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Invitations and match creation &gt; successful create emits the complete invitation including code" time="0.0254417">
+        </testcase>
+        <testcase classname="tests/components.spec.ts" name="Invitations and match creation &gt; creation failure is visible and permits retry" time="0.0269065">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/http-api.spec.ts" timestamp="2026-12-09T14:20:17.126Z" hostname="ASUS_Vivobook" tests="11" failures="0" errors="0" skipped="0" time="0.0236921">
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; passes the cancellation signal and constructs the API base" time="0.0094185">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; sends JSON with the correct content type" time="0.0011473">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; preserves status, code and message in API errors" time="0.0031861">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; provides safe fallbacks for non-JSON error pages" time="0.0006425">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; returns null for an unauthenticated me, but propagates server outages" time="0.0011775">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; sends login credentials without altering the password" time="0.000835">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; sends register credentials without altering the password" time="0.0004383">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; logs out and sends match actions to their documented endpoints" time="0.0010389">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; encodes invitation query and preserves since=0" time="0.0009015">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; online game state forwards version and moves preserve clientMoveId" time="0.0008881">
+        </testcase>
+        <testcase classname="tests/http-api.spec.ts" name="HTTP and API contracts &gt; health rejects an unsuccessful health response" time="0.000999">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/online-game.spec.ts" timestamp="2026-12-09T14:20:17.131Z" hostname="ASUS_Vivobook" tests="16" failures="1" errors="0" skipped="0" time="0.0904982">
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; starts loading and requests server state" time="0.0292714">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; renders own and hidden opponent state from server" time="0.0081906">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; maps both players score according to seat" time="0.0033888">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; selects and unselects a draft effect without a request" time="0.0026027">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; restricts buff target side" time="0.0024723">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; restricts debuff target side" time="0.0023383">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; applies an effect once to the draft and undo restores it" time="0.0079968">
+            <failure message="expected 6 to be 3 // Object.is equality" type="AssertionError">
+AssertionError: expected 6 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 6
+
+ ❯ tests/online-game.spec.ts:39:37
+            </failure>
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; cannot apply a buff to opponent or edit confirmed effects" time="0.0030054">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; submits a trainer once and includes a UUID move id" time="0.0041267">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; does not submit without a selected trainer" time="0.0022742">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; sends prepared effects only once while waiting" time="0.0049637">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; switches to refill and requires one discard and two placements" time="0.0032377">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; refill back clears placements, toggling discard clears selection" time="0.0023735">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; successful surrender consumes server winner and reason" time="0.0041483">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; server deadline is clamped at zero and hidden after finish" time="0.0051401">
+        </testcase>
+        <testcase classname="tests/online-game.spec.ts" name="Online game state and actions &gt; disposes its timer on unmount" time="0.0022217">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/Account/composables/accountRules.spec.ts" timestamp="2026-12-09T14:20:17.137Z" hostname="ASUS_Vivobook" tests="16" failures="0" errors="0" skipped="0" time="0.009969">
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; accepts &quot;Alice&quot;" time="0.002959">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; accepts &quot;a_b-c.d&quot;" time="0.0003969">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; accepts &quot;  Bob  &quot;" time="0.0002056">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; accepts &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;" time="0.0001565">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; accepts &quot;Pl4y3r_2&quot;" time="0.0004057">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; rejects &quot;&quot;" time="0.0002112">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; rejects &quot;ab&quot;" time="0.0001401">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; rejects &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;" time="0.0001657">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; rejects &quot;!abc&quot;" time="0.0001097">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; rejects &quot;abc!&quot;" time="0.0001246">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; rejects &quot;a@b&quot;" time="0.0001001">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; rejects &quot;Аня&quot;" time="0.000184">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; rejects &quot;Игрок 1&quot;" time="0.0001327">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; rejects &quot;Игрок&quot;" time="0.0001503">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidName &gt; matches the database CHECK users_login_format" time="0.0002569">
+        </testcase>
+        <testcase classname="src/modules/Account/composables/accountRules.spec.ts" name="isValidPassword &gt; requires at least 8 characters" time="0.000515">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/Match/composables/matchScreen.spec.ts" timestamp="2026-12-09T14:20:17.143Z" hostname="ASUS_Vivobook" tests="14" failures="0" errors="0" skipped="0" time="0.0100846">
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; shows loading until the first state arrives" time="0.0035398">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; treats a missing match as closed" time="0.0004292">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; keeps the last state on a network error" time="0.0003246">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; maps {&quot;youAre&quot;:&quot;host&quot;,&quot;status&quot;:&quot;WAITING&quot;} to lobby" time="0.0002107">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; maps {&quot;youAre&quot;:&quot;host&quot;,&quot;status&quot;:&quot;READY&quot;} to found" time="0.000158">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; maps {&quot;youAre&quot;:&quot;guest&quot;,&quot;status&quot;:&quot;READY&quot;} to found" time="0.000124">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; maps {&quot;youAre&quot;:null,&quot;status&quot;:&quot;WAITING&quot;} to invite" time="0.000136">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; maps {&quot;youAre&quot;:null,&quot;status&quot;:&quot;READY&quot;} to unavailable" time="0.000103">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; maps {&quot;youAre&quot;:&quot;host&quot;,&quot;status&quot;:&quot;CLOSED&quot;} to found" time="0.0001287">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; maps {&quot;youAre&quot;:&quot;guest&quot;,&quot;status&quot;:&quot;CLOSED&quot;} to found" time="0.0001101">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="resolveMatchScreen &gt; maps {&quot;youAre&quot;:null,&quot;status&quot;:&quot;CLOSED&quot;} to closed" time="0.0001017">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="closedMessage &gt; tells the host the opponent left" time="0.000333">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="closedMessage &gt; tells the guest the match is cancelled" time="0.0001801">
+        </testcase>
+        <testcase classname="src/modules/Match/composables/matchScreen.spec.ts" name="closedMessage &gt; explains a dead link when there is no state" time="0.0003845">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/Game/rules/strength.spec.ts" timestamp="2026-12-09T14:20:17.148Z" hostname="ASUS_Vivobook" tests="7" failures="0" errors="0" skipped="0" time="0.0149583">
+        <testcase classname="src/modules/Game/rules/strength.spec.ts" name="beats &gt; follows the cycle morality &gt; erudition &gt; luck &gt; morality" time="0.0051706">
+        </testcase>
+        <testcase classname="src/modules/Game/rules/strength.spec.ts" name="teamElement &gt; picks the element with the highest average after the trainer" time="0.0014073">
+        </testcase>
+        <testcase classname="src/modules/Game/rules/strength.spec.ts" name="teamElement &gt; a trainer without an element boosts every card, like a DB catalog without elements" time="0.0008143">
+        </testcase>
+        <testcase classname="src/modules/Game/rules/strength.spec.ts" name="teamElement &gt; returns null for an empty table" time="0.0002544">
+        </testcase>
+        <testcase classname="src/modules/Game/rules/strength.spec.ts" name="calcStrength &gt; applies trainer, element advantage, buffs and debuffs in order" time="0.0018384">
+        </testcase>
+        <testcase classname="src/modules/Game/rules/strength.spec.ts" name="calcStrength &gt; doubles a debuff when the victim team profile is the one it beats" time="0.0004985">
+        </testcase>
+        <testcase classname="src/modules/Game/rules/strength.spec.ts" name="calcStrength &gt; ignores effects whose target left the table" time="0.0005021">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/Game/composables/onlineView.spec.ts" timestamp="2026-12-09T14:20:17.151Z" hostname="ASUS_Vivobook" tests="8" failures="0" errors="0" skipped="0" time="0.0138456">
+        <testcase classname="src/modules/Game/composables/onlineView.spec.ts" name="onlineView &gt; maps catalog views to display cards" time="0.004473">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/onlineView.spec.ts" name="onlineView &gt; builds my side from the server state with scores by seat" time="0.001104">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/onlineView.spec.ts" name="onlineView &gt; drafted buffs leave the hand and land in played until submitted" time="0.0019525">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/onlineView.spec.ts" name="onlineView &gt; server played effects replace the draft once the move is submitted" time="0.0006653">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/onlineView.spec.ts" name="onlineView &gt; hides the opponent hand, showing only face-down count" time="0.000656">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/onlineView.spec.ts" name="onlineView &gt; maps round history to the viewer perspective" time="0.0005657">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/onlineView.spec.ts" name="onlineView &gt; builds the reveal from the server snapshot, not a client recalculation" time="0.0007378">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/onlineView.spec.ts" name="onlineView &gt; returns null reveal before the first resolve" time="0.0002459">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/modules/Game/composables/useLocalGame.spec.ts" timestamp="2026-12-09T14:20:17.154Z" hostname="ASUS_Vivobook" tests="6" failures="0" errors="0" skipped="0" time="0.0284267">
+        <testcase classname="src/modules/Game/composables/useLocalGame.spec.ts" name="useLocalGame &gt; deals three players and three effects to each side" time="0.0093771">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/useLocalGame.spec.ts" name="useLocalGame &gt; lets a buff target only own cards and a debuff only the opponent" time="0.0028768">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/useLocalGame.spec.ts" name="useLocalGame &gt; grows the table by one each round as in the charter resource table" time="0.0096136">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/useLocalGame.spec.ts" name="useLocalGame &gt; finishes when a side reaches three wins" time="0.0021281">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/useLocalGame.spec.ts" name="useLocalGame &gt; counts a tie after four rounds by the fourth round" time="0.0008794">
+        </testcase>
+        <testcase classname="src/modules/Game/composables/useLocalGame.spec.ts" name="useLocalGame &gt; resets everything on rematch" time="0.0011049">
+        </testcase>
+    </testsuite>
+</testsuites>
