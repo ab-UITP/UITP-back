@@ -174,6 +174,17 @@ async function main() {
       if (!after) break
       if (after.phase === 'REFILL') {
         check(!!after.lastRound && typeof after.lastRound?.totals?.[0] === 'number', `раунд ${currentRound}: расчёт раунда в lastRound`)
+        // регресс: сыгранные эффекты должны попадать в расчёт (бафы/дебафы не нули)
+        const snap = after.lastRound
+        const playedEffects = snap.seats?.reduce((n, s) => n + (s.played?.length ?? 0), 0) ?? 0
+        if (playedEffects > 0) {
+          const counted = snap.seats.some((s) => (s.calc?.buffs ?? 0) > 0 || (s.calc?.debuffs ?? 0) > 0)
+          check(counted, `раунд ${currentRound}: бафы/дебафы учтены в расчёте`,
+            `played=${playedEffects}, calc=${JSON.stringify(snap.seats?.map((s) => s.calc))}`)
+          const sumsOk = snap.seats.every((s) =>
+            Math.abs(s.calc.base + s.calc.trainer + s.calc.advPts + s.calc.buffs - s.calc.debuffs - s.calc.total) <= 1)
+          check(sumsOk, `раунд ${currentRound}: итог = база + тренер + преимущество + бафы − дебафы`)
+        }
         check(after.rounds.at(-1)?.round === currentRound, `раунд ${currentRound}: история раундов пополнилась`)
         state = after
       } else if (after.phase === 'FINISHED') {

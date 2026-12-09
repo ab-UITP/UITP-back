@@ -321,8 +321,10 @@ async function resolveRound(client, match) {
   const calcOf = (seat) => {
     const mine = seats[seat]
     const theirs = seats[1 - seat]
-    const buffs = mine.played.filter((p) => p.kind === 'buff')
-    const debuffs = theirs.played.filter((p) => p.kind === 'debuff')
+    // playedViews отдаёт view-карты { kind, el, val } — приводим к формату движка { effectValue, element }
+    const toEngine = (p) => ({ card: { effectValue: p.card.val, element: p.card.el }, targetSlot: p.targetSlot })
+    const buffs = mine.played.filter((p) => p.card.kind === 'buff').map(toEngine)
+    const debuffs = theirs.played.filter((p) => p.card.kind === 'debuff').map(toEngine)
     return calcStrength(mine.table, mine.trainer, buffs, theirs.table, theirs.trainer, debuffs)
   }
   seats[0].calc = calcOf(0)
