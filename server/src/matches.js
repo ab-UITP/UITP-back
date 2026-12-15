@@ -209,7 +209,10 @@ export function submitMove(user, matchId, move) {
     )
     if (existing.rows.length) return { matchId, replayed: true }
 
-    const payload = move.payload ?? {}
+    const payload = move.payload
+    if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) {
+      throw badRequest('Данные хода должны быть объектом')
+    }
     if (type === 'pick_trainer') await handlePickTrainer(client, match, seat, payload, clientMoveId)
     else if (type === 'play_buffs') await handlePlayBuffs(client, match, seat, payload, clientMoveId)
     else await handleRefill(client, match, seat, payload, clientMoveId)
@@ -273,7 +276,8 @@ async function handlePlayBuffs(client, match, seat, payload, clientMoveId) {
   if (await moveAlreadyDone(client, match.id, match.round, seat, 'play_buffs')) {
     throw new ApiError(409, 'MOVE_ALREADY_DONE', 'Вы уже подтвердили готовность в этом раунде')
   }
-  const effects = Array.isArray(payload.effects) ? payload.effects : []
+  if (!Array.isArray(payload.effects)) throw badRequest('Эффекты должны быть массивом')
+  const effects = payload.effects
   if (effects.length > 6) throw badRequest('Слишком много карт в одном ходе')
 
   const myTable = await zoneCards(client, match.id, seat, 'table')

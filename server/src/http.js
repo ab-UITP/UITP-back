@@ -18,7 +18,11 @@ export function readBody(req) {
     })
     req.on('end', () => {
       if (!chunks.length) return resolve({})
-      try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8'))) }
+      try {
+        const body = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+        if (body === null || typeof body !== 'object' || Array.isArray(body)) throw new Error('Expected JSON object')
+        resolve(body)
+      }
       catch { reject(Object.assign(new Error('BAD_JSON'), { code: 'BAD_JSON' })) }
     })
     req.on('error', reject)
