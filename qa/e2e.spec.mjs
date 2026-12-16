@@ -78,11 +78,39 @@ test('E06: reload restores a running match, surrender updates both players',asyn
 })
 test('E07 / F04: rejected trainer request releases waiting and lets player retry',async({browser})=>{
   const {contexts,pages}=await pair(browser),p=pages[0]
+  const errors=[];p.on('pageerror',error=>errors.push(error.message))
   try{
     await p.route('**/api/v1/matches/*/moves',route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'UNAVAILABLE',message:'Temporary outage'})}))
     await p.locator('.trainers button.gcard').first().click();await p.getByRole('button',{name:'Взять тренера и начать'}).click()
     await expect(p.getByRole('button',{name:'Взять тренера и начать'})).toBeEnabled()
     await expect(p.locator('body')).toContainText(/ошиб|повтор|Temporary outage/i)
+    await p.unroute('**/api/v1/matches/*/moves')
+    await p.getByRole('button',{name:'Взять тренера и начать'}).click()
+    await expect(p.getByRole('button',{name:'Взять тренера и начать'})).toBeDisabled()
+    await expect(p.getByText('Не удалось подтвердить тренера. Повторите попытку.')).toHaveCount(0)
+    await pages[1].locator('.trainers button.gcard').first().click()
+    await pages[1].getByRole('button',{name:'Взять тренера и начать'}).click()
+    for(const page of pages)await expect(page.getByRole('button',{name:'Готово, вскрываем'})).toBeVisible()
+    expect(errors).toEqual([])
+  }finally{await Promise.all(contexts.map(c=>c.close()))}
+})
+
+test('E11 / F04: lost trainer response recovers the accepted choice without a duplicate POST',async({browser})=>{
+  const {contexts,pages}=await pair(browser),p=pages[0];let posts=0
+  const errors=[];p.on('pageerror',error=>errors.push(error.message))
+  try{
+    await p.route('**/api/v1/matches/*/moves',async route=>{
+      posts++;const response=await route.fetch();expect(response.status()).toBe(201)
+      await route.abort('failed')
+    })
+    await p.locator('.trainers button.gcard').first().click()
+    await p.getByRole('button',{name:'Взять тренера и начать'}).click()
+    await expect(p.getByText(/Тренер выбран/)).toBeVisible()
+    await expect(p.getByRole('button',{name:'Взять тренера и начать'})).toBeDisabled()
+    await pages[1].locator('.trainers button.gcard').first().click()
+    await pages[1].getByRole('button',{name:'Взять тренера и начать'}).click()
+    for(const page of pages)await expect(page.getByRole('button',{name:'Готово, вскрываем'})).toBeVisible()
+    expect(posts).toBe(1);expect(errors).toEqual([])
   }finally{await Promise.all(contexts.map(c=>c.close()))}
 })
 test('E08: a third player cannot enter a started match',async({browser})=>{

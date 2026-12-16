@@ -13,6 +13,11 @@ test('HTTP: JSON parsing supports split UTF-8 chunks and empty body', async () =
 test('HTTP: malformed JSON is rejected', async () => {
   await assert.rejects(readBody(Readable.from([Buffer.from('{')])), e => e.code === 'BAD_JSON')
 })
+for (const raw of ['null', '[]', '42', 'true', '"text"']) {
+  test(`HTTP: non-object JSON body ${raw} is rejected`, async () => {
+    await assert.rejects(readBody(Readable.from([Buffer.from(raw)])), e => e.code === 'BAD_JSON')
+  })
+}
 test('HTTP: body limit is enforced', async () => {
   await assert.rejects(readBody(Readable.from([Buffer.alloc(10241)])), e => e.code === 'BODY_TOO_LARGE')
 })

@@ -14,6 +14,7 @@ const suites = {
   api: { cwd: 'server', args: ['--test', ...junit('backend-api'), 'test/api.test.mjs'] },
   smoke: { cwd: 'server', args: ['test/smoke.mjs'], env: { API: 'http://127.0.0.1:3190', PGDATABASE: 'cardgame_timeout', PHASE_DEADLINE_SECONDS: '2', PRESENCE_WINDOW_MS: '1000' } },
   frontend: { cwd: front, args: ['node_modules/vitest/vitest.mjs', 'run', '--config', 'vitest.qa.config.ts'] },
+  'frontend-regressions': { cwd: 'qa', args: ['node_modules/@playwright/test/cli.js', 'test', '--config=frontend-regressions.config.mjs'] },
   types: { cwd: front, args: ['node_modules/vue-tsc/bin/vue-tsc.js', '--noEmit'] },
   'qa-types': { cwd: front, args: ['node_modules/vue-tsc/bin/vue-tsc.js', '--noEmit', '-p', 'tsconfig.qa.json'] },
   lint: { cwd: front, args: ['node_modules/eslint/bin/eslint.js', 'src'] },

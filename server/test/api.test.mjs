@@ -93,6 +93,34 @@ test('AUTH: malformed JSON is 400 and API stays alive', async () => {
   assert.equal((await user().call('POST', '/auth/login', undefined, { raw: '{' })).status, 400)
   assert.equal((await user().call('GET', '/health')).status, 200)
 })
+test('AUTH: invalid field types cannot create users or sessions', async () => {
+  const totals = async () => (await db.query('SELECT (SELECT count(*) FROM users) AS users, (SELECT count(*) FROM sessions) AS sessions')).rows[0]
+  const initial = await totals()
+  for (const route of ['/auth/register', '/auth/login']) {
+    for (const value of [null, [], {}, true, 12345678]) {
+      for (const field of ['name', 'password']) {
+        const body = { name: users[0].name, password: 'Qa_password_123', [field]: value }
+        assert.equal((await user().call('POST', route, body)).status, 400, `${route}: ${field}=${JSON.stringify(value)}`)
+      }
+    }
+    for (const body of [{}, { name: users[0].name }, { password: 'Qa_password_123' }]) {
+      assert.equal((await user().call('POST', route, body)).status, 400)
+    }
+  }
+  assert.deepEqual(await totals(), initial)
+})
+
+test('API: non-object JSON bodies are rejected across auth, joins and moves', async () => {
+  const m = await pair(), initial = await counts(m.id)
+  for (const route of ['/auth/register', '/auth/login', `/matches/${m.id}/join`, `/matches/${m.id}/moves`]) {
+    for (const body of [null, [], 'text', 42, true]) {
+      const r = await m.host.call('POST', route, body)
+      assert.equal(r.status, 400, `${route}: ${JSON.stringify(body)}`)
+      assert.equal(r.json.error, 'BAD_JSON')
+    }
+  }
+  assert.deepEqual(await counts(m.id), initial)
+})
 test('SESSION: bad UUID and expired session cannot access me', async () => {
   const bad = user(); bad.cookie = 'sid=old-prototype-cookie'
   assert.equal((await bad.call('GET', '/me')).status, 401)
@@ -187,6 +215,20 @@ test('REGRESSION B04: non-array effects must be rejected without committing an e
   const m=await pair();await buffsPhase(m);const initial=await counts(m.id)
   const r=await move(m,m.host,'play_buffs',{effects:'invalid'})
   assert.equal(r.status,400);assert.deepEqual(await counts(m.id),initial)
+})
+test('MOVES: invalid payloads preserve state and allow a corrected retry', async () => {
+  const m = await pair(), s = await buffsPhase(m), initial = await counts(m.id), id = randomUUID()
+  for (const payload of [undefined, null, [], 'invalid', true, 42, {}, { effects: null }, { effects: {} }, { effects: true }, { effects: 42 }]) {
+    assert.equal((await move(m, m.host, 'play_buffs', payload, id)).status, 400)
+    assert.deepEqual(await counts(m.id), initial)
+    assert.deepEqual((await state(m)).you.handB, s.you.handB)
+  }
+  assert.equal((await move(m, m.host, 'play_buffs', { effects: [] }, id)).status, 201)
+  const applied = await counts(m.id)
+  assert.equal(applied.moves, initial.moves + 1)
+  // A committed id still replays its result even if the retry payload is malformed.
+  assert.equal((await move(m, m.host, 'play_buffs', { effects: 'invalid' }, id)).status, 200)
+  assert.deepEqual(await counts(m.id), applied)
 })
 test('REGRESSION B01: real API includes exact buff/debuff values in round calculation', async () => {
   const m=await pair();await buffsPhase(m)

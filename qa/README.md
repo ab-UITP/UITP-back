@@ -48,6 +48,8 @@ node qa/run.mjs report
 
 ## Просмотр
 
+`node qa/run.mjs frontend-regressions` проверяет в Chrome применение и отмену бафа, ничью и блокировку добора. Эти проверки запускают отдельный Vite на порту 4191 и подставляют ответы API; Docker и БД не нужны. HTML-отчёт: `qa/artifacts/frontend-regressions-report/index.html`. Они дополняют браузерные проверки с настоящим сервером и БД (`e2e`).
+
 - `artifacts/REPORT_RU.md` — понятная сводка.
 - `artifacts/TEST_RESULTS.html` — JUnit2HTML со всеми сценариями и падениями.
 - `artifacts/frontend-coverage/index.html` — Vitest/V8.

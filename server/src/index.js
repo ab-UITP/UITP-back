@@ -24,8 +24,10 @@ async function handleAuth(req, res, action) {
     return
   }
   const body = await readBody(req)
-  const name = String(body.name ?? '').trim()
-  const password = String(body.password ?? '')
+  if (typeof body.name !== 'string') throw new ApiError(400, 'BAD_NAME', 'Логин должен быть строкой')
+  if (typeof body.password !== 'string') throw new ApiError(400, 'BAD_PASSWORD', 'Пароль должен быть строкой')
+  const name = body.name.trim()
+  const password = body.password
 
   if (action === 'register') {
     if (!NAME_RE.test(name)) throw new ApiError(400, 'BAD_NAME', 'Логин: 3–50 символов — латиница, цифры и знаки _ . -')
@@ -193,7 +195,7 @@ const server = http.createServer(async (req, res) => {
     } else {
       console.error(`${req.method} ${req.url}:`, error)
       const status = error.code === 'BAD_JSON' || error.code === 'BODY_TOO_LARGE' ? 400 : 500
-      sendJson(res, status, { error: error.code || 'INTERNAL', message: error.code === 'BAD_JSON' ? 'Тело запроса должно быть JSON' : '' })
+      sendJson(res, status, { error: error.code || 'INTERNAL', message: error.code === 'BAD_JSON' ? 'Тело запроса должно быть JSON-объектом' : '' })
     }
   }
 })
